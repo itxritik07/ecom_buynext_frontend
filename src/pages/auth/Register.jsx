@@ -1,0 +1,156 @@
+import { useState } from "react";
+import { useNavigate, Link } from "react-router";
+import { useAuth } from "../../hooks/useAuth";
+import Loader from "../../components/Loader";
+
+
+const Register = () => {
+    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const navigate = useNavigate();
+    const { loading, handleRegister } = useAuth();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        await handleRegister({ username, phone, email, password });
+        navigate("/");
+    };
+
+    if (loading) {
+        return (
+            <Loader/>
+        );
+    }
+
+    return (
+        <main className="min-h-screen flex items-center justify-center px-4 py-10">
+
+            {/* Glass Container */}
+            <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl border border-blue-400/15 bg-white/5 backdrop-blur-xl shadow-2xl shadow-black/30">
+
+                {/* Heading */}
+                <div className="text-center mb-8">
+                    <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-50">
+                        Create Account
+                    </h1>
+
+                    <p className="text-sm text-slate-400 mt-2">
+                        Join BuyNext and start shopping
+                    </p>
+                </div>
+
+                <form
+                    className="space-y-4"
+                    onSubmit={handleSubmit}
+                >
+
+                    {/* Username */}
+                    <div className="flex flex-col gap-2">
+                        <label
+                            className="text-sm font-medium text-slate-300"
+                            htmlFor="username"
+                        >
+                            Username
+                        </label>
+
+                        <input
+                            className="w-full px-4 py-3 rounded-xl border border-white/10 bg-slate-950/30 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/15"
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter username"
+                            onChange={(e) => setUsername(e.target.value)}
+                        />
+                    </div>
+
+                    {/* Phone */}
+                    <div className="flex flex-col gap-2">
+                        <label
+                            className="text-sm font-medium text-slate-300"
+                            htmlFor="phone"
+                        >
+                            Phone
+                        </label>
+
+                        <input
+                            className="w-full px-4 py-3 rounded-xl border border-white/10 bg-slate-950/30 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/15"
+                            type="text"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            onChange={(e) => setPhone(e.target.value)}
+                        />
+                    </div>
+
+                    {/* Email */}
+                    <div className="flex flex-col gap-2">
+                        <label
+                            className="text-sm font-medium text-slate-300"
+                            htmlFor="email"
+                        >
+                            Email
+                        </label>
+
+                        <input
+                            className="w-full px-4 py-3 rounded-xl border border-white/10 bg-slate-950/30 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/15"
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter email address"
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                    </div>
+
+                    {/* Password */}
+                    <div className="flex flex-col gap-2">
+                        <label
+                            className="text-sm font-medium text-slate-300"
+                            htmlFor="password"
+                        >
+                            Password
+                        </label>
+
+                        <input
+                            className="w-full px-4 py-3 rounded-xl border border-white/10 bg-slate-950/30 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/15"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            onChange={(e) => setPassword(e.target.value)}
+                        />
+                    </div>
+
+                    {/* Register Button */}
+                    <button
+                        className="w-full py-3 mt-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-lg shadow-blue-600/20 hover:from-blue-500 hover:to-indigo-500 hover:shadow-blue-500/30 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+                        type="submit"
+                    >
+                        Register
+                    </button>
+
+                </form>
+
+                {/* Divider */}
+                <div className="border-t border-white/10 mt-7 pt-6">
+
+                    <p className="text-center text-sm text-slate-400">
+                        Already have an account?{" "}
+
+                        <Link
+                            className="font-semibold text-sky-400 hover:text-sky-300 hover:underline transition-colors duration-200"
+                            to="/login"
+                        >
+                            Login
+                        </Link>
+                    </p>
+
+                </div>
+
+            </div>
+        </main>
+    );
+};
+
+export default Register;
