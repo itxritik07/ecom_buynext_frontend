@@ -2,64 +2,44 @@ import api from './axios';
 
 
 /**
- * @description Register a new user expects: username, phone, email and password in the request body
+ * @description Register a new user
  */
 export const register = async ({ username, phone, email, password }) => {
-    try {
-        const response = await api.post("/api/auth/register", {
-            username, phone, email, password
-        });
+    const response = await api.post("/api/auth/register", {
+        username, phone, email, password
+    });
 
-        return response.data;
-    }
-    catch (error) {
-        console.log(`register error: ${error}`);
-    }   
+    return response.data;
 };
 
 
 /**
- * @description Login a user, expects email and password in the request body
+ * @description Login a user
  */
 export const login = async ({ email, password }) => {
-    try {
-        const response = await api.post("/api/auth/login", {
-            email, password
-        });
+    const response = await api.post("/api/auth/login", {
+        email, password
+    });
 
-        return response.data;
-    }
-    catch (error) {
-        console.log(`login error: ${error}`);
-    }
+    return response.data;
 };
 
 
 /**
- * @description Clear token from user cookie and add the token in blacklist
+ * @description Clear token from user cookie
  */
 export const logout = async () => {
-    try {
-        const response = await api.post("/api/auth/logout");
+    const response = await api.post("/api/auth/logout");
 
-        return response.data;
-    }
-    catch (error) {
-        console.log(`logout error: ${error}`);
-    }
+    return response.data;
 };
 
 
 /**
- * @description Get the current logged in user details.
+ * @description Get the current logged in user details
  */
 export const getMe = async () => {
-    try {
-        const response = await api.get("/api/auth/get-me");
-        
-        return response.data;
-    }
-    catch (error) {
-        // console.log("getMe error:", error)
-    }
+    const response = await api.get("/api/auth/get-me");
+
+    return response.data;
 };
