@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { useCart } from "../hooks/useCart.js";
 import Navbar from "../components/Navbar.jsx";
-import { dangerButton, glassCard, quantityButton, tertiaryButton } from "../components/Styles.jsx";
+import { dangerButton, glassCard, decreaseButton, increaseButton, tertiaryButton } from "../components/Styles.jsx";
 import Footer from "../components/Footer.jsx";
 
 
@@ -149,7 +149,7 @@ const Cart = () => {
 
                                                 <div className="min-w-0">
 
-                                                    <h2 className="break-words text-sm font-semibold text-white sm:text-base">
+                                                    <h2 className="wrap-break-words text-sm font-semibold text-white sm:text-base">
                                                         {item.name}
                                                     </h2>
 
@@ -184,28 +184,54 @@ const Cart = () => {
                                             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
 
                                                 {/* Quantity controls */}
-                                                <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/10 p-1">
+                                                {/* Quantity Controls */}
+                                                <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 p-1 backdrop-blur-xl">
 
+                                                    {/* Decrease Quantity */}
                                                     <button
-                                                        className={quantityButton}
+                                                        type="button"
+                                                        className={decreaseButton}
                                                         onClick={() => handleDecreaseQuantity(item._id)}
                                                         disabled={item.quantity === 1}
                                                         aria-label={`Decrease quantity of ${item.name}`}
                                                     >
-                                                        −
+                                                        <svg
+                                                            className="h-4 w-4"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                        >
+                                                            <path d="M5 12h14" />
+                                                        </svg>
                                                     </button>
 
-                                                    <span className="min-w-6 text-center text-sm font-semibold text-white">
+
+                                                    {/* Quantity */}
+                                                    <span className="flex min-w-8 items-center justify-center text-sm font-semibold tabular-nums text-white">
                                                         {item.quantity}
                                                     </span>
 
+
+                                                    {/* Increase Quantity */}
                                                     <button
-                                                        className={quantityButton}
+                                                        type="button"
+                                                        className={increaseButton}
                                                         onClick={() => handleIncreaseQuantity(item._id)}
                                                         disabled={item.quantity >= item.stock}
                                                         aria-label={`Increase quantity of ${item.name}`}
                                                     >
-                                                        +
+                                                        <svg
+                                                            className="h-4 w-4"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                        >
+                                                            <path d="M12 5v14M5 12h14" />
+                                                        </svg>
                                                     </button>
 
                                                 </div>
@@ -347,7 +373,7 @@ const Cart = () => {
 
             </main>
 
-            <Footer/>
+            <Footer />
         </>
     );
 };

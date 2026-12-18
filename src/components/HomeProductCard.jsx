@@ -2,29 +2,23 @@ import { Link } from "react-router";
 import { formatCurrency } from "../utils/formatCurrency.js";
 
 
-const HomeProductCard = ({ product, categories, cartItems, handleAddToCar }) => {
+const HomeProductCard = ({ product, categories, cartItems, handleAddToCart }) => {
 
-    const cartItem = cartItems.find(
-        (item) => item._id === product._id
+    const cartItem = cartItems.find((item) =>
+        item._id === product._id
     );
 
     const cartQuantity = cartItem?.quantity || 0;
 
     const isOutOfStock = product.stock <= 0;
 
-    const isLowStock =
-        product.stock > 0 && product.stock <= 5;
+    const isLowStock = product.stock > 0 && product.stock <= 5;
 
-    const isStockLimitReached =
-        cartQuantity >= product.stock;
+    const isStockLimitReached = cartQuantity >= product.stock;
 
-
-    const categoryName =
-        product.category?.name ||
-        categories.find(
-            (category) => category._id === product.category
-        )?.name ||
-        "Uncategorized";
+    const categoryName = product.category?.name || categories.find((category) =>
+        category._id === product.category
+    )?.name || "Uncategorized";
 
 
     return (
@@ -71,7 +65,8 @@ const HomeProductCard = ({ product, categories, cartItems, handleAddToCar }) => 
                         ? "Out of stock"
                         : isLowStock
                             ? "Low stock"
-                            : "In stock"}
+                            : "In stock"
+                    }
                 </span>
 
             </div>
@@ -134,9 +129,8 @@ const HomeProductCard = ({ product, categories, cartItems, handleAddToCar }) => 
                             ? "Out of Stock"
                             : isStockLimitReached
                                 ? "Stock Limit Reached"
-                                : cartQuantity > 0
-                                    ? `Add to Cart (${cartQuantity})`
-                                    : "Add to Cart"}
+                                : "Add to Cart"
+                        }
                     </button>
 
                 </div>

@@ -12,6 +12,8 @@ import HomeBanner from "../components/HomeBanner.jsx";
 import { CategoryImages } from "../components/CategoryImages.jsx";
 import Footer from "../components/Footer.jsx";
 
+
+
 // Category Order
 const categoryOrder = [
     "Audio & Sound",

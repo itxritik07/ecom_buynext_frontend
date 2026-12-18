@@ -12,7 +12,7 @@ import Footer from "../components/Footer.jsx";
 const ProductDescription = () => {
     const { id } = useParams();
     const { product, loading, error } = useProductDetails(id);
-    const { cartItems, handleAddToCart } = useCart();
+    const { cartItems, totalQuantity, handleAddToCart } = useCart();
 
 
     // Scroll to top when product changes
@@ -27,7 +27,7 @@ const ProductDescription = () => {
             <>
                 <Navbar />
 
-               <Loader/>
+                <Loader />
             </>
         );
     }
@@ -253,23 +253,55 @@ const ProductDescription = () => {
 
 
                             {/* Action Buttons */}
-                            <div className="grid grid-cols-1 gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
+                            {/* Action Buttons */}
+                            <div className="flex items-center gap-3 border-t border-white/10 pt-5">
 
+                                {/* Add to Cart */}
                                 <button
-                                    className="w-full cursor-pointer rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/10 transition-all duration-200 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:shadow-none"
+                                    className="flex-1 cursor-pointer rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/10 transition-all duration-200 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:shadow-none"
                                     type="button"
                                     onClick={() => handleAddToCart(product)}
                                     disabled={isOutOfStock || isStockLimitReached}
                                 >
-                                    {isOutOfStock ? "Out of Stock" : isStockLimitReached ? "Stock Limit Reached" : cartQuantity > 0 ? `Add to Cart (${cartQuantity})` : "Add to Cart"}
+                                    {isOutOfStock
+                                        ? "Out of Stock"
+                                        : isStockLimitReached
+                                            ? "Stock Limit Reached"
+                                            : "Add to Cart"
+                                    }
                                 </button>
 
 
+                                {/* Cart Icon */}
                                 <Link
-                                    className="rounded-xl border border-sky-400/20 bg-sky-500/10 px-4 py-3 text-center text-sm font-semibold text-sky-300 transition-all duration-200 hover:border-sky-400/40 hover:bg-sky-500/20"
+                                    className="relative flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-500/10 text-sky-300 backdrop-blur-xl transition-all duration-200 hover:border-sky-400/40 hover:bg-sky-500/20 active:scale-95"
                                     to="/cart"
+                                    aria-label={`View cart, ${totalQuantity} items`}
+                                    title="View Cart"
                                 >
-                                    View Cart
+
+                                    <svg
+                                        className="h-6 w-6"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        strokeWidth={1.7}
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M3 3h2l2.4 12h11.2L21 7H6M9 21a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z"
+                                        />
+                                    </svg>
+
+
+                                    {/* Cart Quantity */}
+                                    {totalQuantity > 0 && (
+                                        <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-slate-900 bg-sky-400 px-1 text-[10px] font-bold text-slate-950">
+                                            {totalQuantity}
+                                        </span>
+                                    )}
+
                                 </Link>
 
                             </div>
@@ -380,7 +412,7 @@ const ProductDescription = () => {
 
             </main>
 
-            <Footer/>
+            <Footer />
         </>
     );
 };

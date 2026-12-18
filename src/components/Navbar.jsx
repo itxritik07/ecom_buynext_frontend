@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
+import { useCart } from "../hooks/useCart.js";
 
 
 const Navbar = () => {
     const { user, handleLogout, isAuthenticated, isAdmin } = useAuth();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { pathname } = useLocation();
+    const { totalQuantity } = useCart();
 
 
     // Navigation Items
@@ -145,26 +147,34 @@ const Navbar = () => {
                             {/* Cart Button */}
                             <NavLink
                                 to="/cart"
+                                aria-label={`Shopping cart, ${totalQuantity} items`}
+                                title="Shopping Cart"
                                 className={({ isActive }) =>
-                                    `flex items-center justify-center gap-2 px-4 py-2 text-sm ${cartButtonClass(isActive)}`
-                                }
-                            >
+                                    `relative inline-flex h-10 w-10 shrink-0 items-center justify-center backdrop-blur-xl active:scale-95 ${cartButtonClass(isActive)}`
+                                }                            >
 
+                                {/* Cart Icon */}
                                 <svg
                                     className="h-5 w-5"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
+                                    strokeWidth={1.7}
                                 >
                                     <path
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        strokeWidth={1.5}
-                                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                                        d="M3 3h2l2.4 12h11.2L21 7H6M9 21a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z"
                                     />
                                 </svg>
 
-                                Cart
+
+                                {/* Cart Quantity Badge */}
+                                {totalQuantity > 0 && (
+                                    <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-slate-900 bg-sky-400 px-1 text-[10px] font-bold text-slate-950">
+                                        {totalQuantity}
+                                    </span>
+                                )}
 
                             </NavLink>
 
@@ -229,26 +239,36 @@ const Navbar = () => {
 
                         <NavLink
                             to="/cart"
-                            aria-label="Shopping cart"
+                            aria-label={`Shopping cart, ${totalQuantity} items`}
+                            title="Shopping Cart"
                             onClick={closeMobileMenu}
                             className={({ isActive }) =>
-                                `p-2.5 ${cartButtonClass(isActive)}`
+                                `relative flex h-10 w-10 shrink-0 items-center justify-center ${cartButtonClass(isActive)}`
                             }
                         >
 
+                            {/* Cart Icon */}
                             <svg
                                 className="h-5 w-5"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
+                                strokeWidth={1.7}
                             >
                                 <path
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    strokeWidth={1.5}
-                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                                    d="M3 3h2l2.4 12h11.2L21 7H6M9 21a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z"
                                 />
                             </svg>
+
+
+                            {/* Cart Quantity Badge */}
+                            {totalQuantity > 0 && (
+                                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-slate-900 bg-sky-400 px-1 text-[10px] font-bold text-slate-950">
+                                    {totalQuantity}
+                                </span>
+                            )}
 
                         </NavLink>
 
@@ -375,16 +395,7 @@ const Navbar = () => {
                                 <div className="flex flex-col gap-3">
 
 
-                                    {/* My Cart */}
-                                    <NavLink
-                                        to="/cart"
-                                        onClick={closeMobileMenu}
-                                        className={({ isActive }) =>
-                                            `w-full py-3 text-center text-sm ${cartButtonClass(isActive)}`
-                                        }
-                                    >
-                                        My Cart
-                                    </NavLink>
+                                    {/*  */}
 
 
                                     {/* Logout Button */}

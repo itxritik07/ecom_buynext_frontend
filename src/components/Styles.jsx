@@ -12,5 +12,12 @@ export const secondaryButton = "rounded-xl border border-white/10 bg-white/5 px-
 // Reusable styles
 export const glassCard = "rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-lg";
 export const tertiaryButton = "rounded-xl border border-indigo-400/30 bg-indigo-500/20 px-6 py-3 font-semibold text-indigo-100 backdrop-blur-xl transition-all duration-300 hover:bg-indigo-500/30 hover:border-indigo-400/50";
-export const quantityButton = "flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-200 transition-all hover:bg-indigo-500/20 hover:border-indigo-400/30 disabled:cursor-not-allowed disabled:opacity-30";
+
+
+export const quantityButton = "flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-all duration-200 active:scale-90 disabled:cursor-not-allowed disabled:opacity-30";
+export const decreaseButton = `${quantityButton} bg-indigo-400/10 text-indigo-300 enabled:hover:bg-indigo-400/20 enabled:hover:text-white`;
+export const increaseButton = `${quantityButton} bg-indigo-600 text-white shadow-md shadow-indigo-600/20 enabled:hover:bg-indigo-500`;
+
+
 export const dangerButton = "cursor-pointer rounded-lg border border-red-400/20 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-300 transition-all hover:bg-red-500/20 hover:border-red-400/40";
+

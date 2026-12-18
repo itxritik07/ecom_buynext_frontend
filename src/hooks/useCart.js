@@ -1,21 +1,24 @@
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router";
 import { addToCart, removeFromCart, increaseQuantity, decreaseQuantity, clearCart } from "../store/cartSlice.js";
 
 
 export const useCart = () => {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
+
 
     const cartItems = useSelector((state) =>
         state.cart.items
     );
 
-    
+
     // Total quantity of products
     const totalQuantity = cartItems.reduce((total, item) =>
         total + item.quantity, 0
     );
 
-    
+
     // Total price of products
     const totalPrice = cartItems.reduce((total, item) =>
         total + item.price * item.quantity, 0
@@ -25,6 +28,7 @@ export const useCart = () => {
     // Add product
     const handleAddToCart = (product) => {
         dispatch(addToCart(product));
+        navigate("/cart");
     };
 
 

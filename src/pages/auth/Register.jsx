@@ -9,6 +9,8 @@ const Register = () => {
     const [phone, setPhone] = useState("");
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+
     const navigate = useNavigate();
     const { loading, handleRegister } = useAuth();
 
@@ -20,7 +22,7 @@ const Register = () => {
 
     if (loading) {
         return (
-            <Loader/>
+            <Loader />
         );
     }
 
@@ -105,6 +107,7 @@ const Register = () => {
 
                     {/* Password */}
                     <div className="flex flex-col gap-2">
+
                         <label
                             className="text-sm font-medium text-slate-300"
                             htmlFor="password"
@@ -112,14 +115,64 @@ const Register = () => {
                             Password
                         </label>
 
-                        <input
-                            className="w-full px-4 py-3 rounded-xl border border-white/10 bg-slate-950/30 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/15"
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Enter password"
-                            onChange={(e) => setPassword(e.target.value)}
-                        />
+
+                        <div className="relative">
+
+                            <input
+                                className="w-full pl-4 pr-12 py-3 rounded-xl border border-white/10 bg-slate-950/30 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/15"
+                                type={showPassword ? "text" : "password"}
+                                id="password"
+                                name="password"
+                                placeholder="Enter password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                            />
+
+
+                            {/* Show / Hide Password */}
+                            <button
+                                type="button"
+                                className="absolute inset-y-0 right-0 flex w-12 cursor-pointer items-center justify-center text-slate-400 transition-colors duration-200 hover:text-sky-400"
+                                onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? "Hide password" : "Show password"}
+                            >
+
+                                <svg
+                                    className="h-5 w-5"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={1.7}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+
+                                    {showPassword ? (
+
+                                        <>
+                                            {/* Eye Off */}
+                                            <path d="M3 3l18 18" />
+                                            <path d="M10.6 10.7a2 2 0 002.7 2.7" />
+                                            <path d="M9.9 5.2A10.9 10.9 0 0112 5c7 0 10 7 10 7a13 13 0 01-2 2.9M6.5 6.5C3.5 8.5 2 12 2 12s3 7 10 7a10 10 0 005.5-1.5" />
+                                        </>
+
+                                    ) : (
+
+                                        <>
+                                            {/* Eye */}
+                                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </>
+
+                                    )}
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
                     </div>
 
                     {/* Register Button */}

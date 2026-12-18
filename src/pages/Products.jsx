@@ -60,7 +60,7 @@ const Products = () => {
     // Loading State
     if (loading) {
         return (
-            <Loader/>
+            <Loader />
         );
     }
 
@@ -316,7 +316,12 @@ const Products = () => {
                                                 onClick={() => handleAddToCart(product)}
                                                 disabled={isOutOfStock || isStockLimitReached}
                                             >
-                                                {isOutOfStock ? "Out of Stock" : isStockLimitReached ? "Stock Limit Reached" : cartQuantity > 0 ? `Add to Cart (${cartQuantity})` : "Add to Cart"}
+                                                {isOutOfStock
+                                                    ? "Out of Stock"
+                                                    : isStockLimitReached
+                                                        ? "Stock Limit Reached"
+                                                        : "Add to Cart"
+                                                }
                                             </button>
 
                                         </div>
