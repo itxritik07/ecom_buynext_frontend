@@ -2,7 +2,7 @@
     "rewrites": [
         {
             "source": "/api/:path*",
-            "destination": "https://buynext-backend.onrender.com/api/:path*"
+            "destination": "https://buynext-backend-ndz5.onrender.com/api/:path*"
         },
         {
             "source": "/(.*)",
