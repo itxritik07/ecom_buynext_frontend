@@ -8,6 +8,7 @@ const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState("");
 
     const navigate = useNavigate();
     const { loading, handleLogin } = useAuth();
@@ -15,8 +16,16 @@ const Login = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await handleLogin({ email, password });
-        navigate("/");
+        setError("");
+
+        try {
+            await handleLogin({ email, password });
+            navigate("/");
+        } catch (error) {
+            setError(
+                error.response?.data?.message || "Something went wrong. Please try again."
+            );
+        }
     };
 
 
@@ -49,6 +58,31 @@ const Login = () => {
                     onSubmit={handleSubmit}
                 >
 
+                    {/* Error Message */}
+                    {error && (
+                        <div
+                            role="alert"
+                            className="flex items-center gap-3 rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-sm text-red-400 backdrop-blur-xl"
+                        >
+                            <svg
+                                className="h-5 w-5 shrink-0"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={1.7}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 8v4M12 16h.01" />
+                            </svg>
+
+                            <span>{error}</span>
+                        </div>
+                    )}
+
+
                     {/* Email */}
                     <div className="flex flex-col gap-2">
                         <label
@@ -68,7 +102,7 @@ const Login = () => {
                         />
                     </div>
 
-                    
+
                     {/* Password */}
                     <div className="flex flex-col gap-2">
 

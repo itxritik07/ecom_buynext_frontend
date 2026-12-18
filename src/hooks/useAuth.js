@@ -22,9 +22,13 @@ export const useAuth = () => {
         try {
             const data = await register({ username, phone, email, password });
             setUser(data.user); // user: postman API
+
+            return data;
         }
         catch (error) {
             console.log(`handleRegister error: ${error}`)
+
+            throw error;
         }
         finally {
             setLoading(false);
@@ -38,9 +42,13 @@ export const useAuth = () => {
         try {
             const data = await login({ email, password });
             setUser(data.user);
+
+            return data;
         }
         catch (error) {
             console.log(`handleLogin error: ${error}`);
+
+            throw error;
         }
         finally {
             setLoading(false);
