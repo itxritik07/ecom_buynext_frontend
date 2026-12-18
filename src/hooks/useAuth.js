@@ -56,6 +56,8 @@ export const useAuth = () => {
             setUser(null);
         } catch (error) {
             console.log(`handleLogout error: ${error}`);
+            console.log("Status:", error.response?.status);
+            console.log("Response:", error.response?.data);
         }
         finally {
             setLoading(false);
