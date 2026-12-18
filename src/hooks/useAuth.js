@@ -68,18 +68,13 @@ export const useAuth = () => {
         const getAndSetUser = async () => {
             try {
                 const data = await getMe();
-                setUser(data.user);
+                setUser(data.user)
             }
             catch (error) {
-                if (error.response?.status === 401) {
-                    setUser(null);
-                }
-                else {
-                    console.log("getAndSetUser error:", error);
-                }
+                // console.log(`getAndSetUser error: ${error}`);
             }
             finally {
-                setLoading(false);
+                setLoading(false)
             }
         };
 
