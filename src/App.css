@@ -651,3 +651,46 @@ body {
         display: none;
     }
 }
+
+
+/* Global Scrollbar Styling */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        to bottom,
+        #38bdf8,
+        #6366f1
+    );
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        to bottom,
+        #0ea5e9,
+        #4f46e5
+    );
+}
+
+::-webkit-scrollbar-corner {
+    background: #0f172a;
+}
+
+
+/* Firefox Support */
+
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #6366f1 #0f172a;
+    }
+}

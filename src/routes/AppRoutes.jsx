@@ -8,14 +8,8 @@ import Products from "../pages/Products.jsx";
 import ProductDescription from "../pages/ProductDescription.jsx";
 import MyOrders from "../pages/MyOrders.jsx";
 import Cart from "../pages/Cart.jsx";
-import Checkout from "../pages/Checkout.jsx";
-
-// Support Pages
-import HelpCenter from "../pages/support/HelpCenter.jsx";
-import ReturnsRefunds from "../pages/support/ReturnsRefunds.jsx";
-import ShippingPolicy from "../pages/support/ShippingPolicy.jsx";
-import PrivacyPolicy from "../pages/support/PrivacyPolicy.jsx";
-import TermsOfService from "../pages/support/TermsOfService.jsx";
+import Checkout from "../pages/Checkout.jsx";   
+import ContactSupport from "../pages/ContactSupport.jsx";
 
 // Admin Pages
 import AdminDashboard from "../pages/admin/AdminDashboard.jsx";
@@ -31,6 +25,7 @@ import AdminRoutes from "./AdminRoutes.jsx";
 // Context Providers
 import { CategoryProvider } from "../context/CategoryContext.jsx";
 import { ProductProvider } from "../context/ProductContext.jsx";
+
 
 export const AppRoutes = createBrowserRouter([
     {
@@ -69,6 +64,10 @@ export const AppRoutes = createBrowserRouter([
             </ProtectedRoutes>
         )
     },
+    {
+        path: "/contact-support",
+        element: <ContactSupport />
+    },
 
     // Authentication Routes
     {
@@ -88,28 +87,6 @@ export const AppRoutes = createBrowserRouter([
                 <Checkout />
             </ProtectedRoutes>
         )
-    },
-
-    // Support Routes
-    {
-        path: "/help-center",
-        element: <HelpCenter />
-    },
-    {
-        path: "/returns-refunds",
-        element: <ReturnsRefunds />
-    },
-    {
-        path: "/shipping-policy",
-        element: <ShippingPolicy />
-    },
-    {
-        path: "/privacy-policy",
-        element: <PrivacyPolicy />
-    },
-    {
-        path: "/terms-of-service",
-        element: <TermsOfService />
     },
 
     // Admin Routes

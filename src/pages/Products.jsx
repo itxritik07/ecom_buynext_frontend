@@ -254,7 +254,8 @@ const Products = () => {
                                                 ? "Out of stock"
                                                 : isLowStock
                                                     ? "Low stock"
-                                                    : "In stock"}
+                                                    : "In stock"
+                                            }
                                         </span>
 
                                     </div>
